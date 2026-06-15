@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { PageShell, PageHero, SectionTitle } from "@/components/pages/PageShell";
 import { AnimatedCounter, PulseOrb } from "@/components/pages/AnimatedUtils";
+import { pageMeta } from "@/data/pageMeta";
 import { routes } from "@/data/navigation";
 
 const crashGames = [
@@ -41,13 +42,8 @@ export function CrashPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Multiplier Games"
-        title="CRASH"
-        highlight="ZONE"
-        description="Watch the multiplier climb — cash out before it crashes. Demo preview with live-feeling animations."
-        emoji="📈"
-        gradient="from-orange-600/45 via-red-700/30 to-rose-900/40"
-        cta={{ label: "Play Real Slots", href: routes.lobby }}
+        {...pageMeta.crash}
+        cta={{ label: "Try Crash Demo", href: routes.crash }}
         secondaryCta={{ label: "Leaderboard", href: routes.leaderboard }}
       />
 

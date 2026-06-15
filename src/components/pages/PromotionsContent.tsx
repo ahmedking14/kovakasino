@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { PageShell, PageHero, SectionTitle, StaggerGrid, StaggerItem } from "@/components/pages/PageShell";
 import { CountdownTimer } from "@/components/pages/AnimatedUtils";
+import { pageMeta } from "@/data/pageMeta";
 import { routes } from "@/data/navigation";
 
 const promos = [
@@ -61,13 +62,8 @@ export function PromotionsPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Active Campaigns"
-        title="PROMOTIONS"
-        highlight="ON FIRE"
-        description="Demo-only rewards that keep the grind fun. No deposit, no catch — just spin and stack perks."
-        emoji="🎁"
-        gradient="from-pink-600/50 via-rose-700/30 to-purple-900/40"
-        cta={{ label: "Claim Welcome Pack", href: routes.lobby }}
+        {...pageMeta.promotions}
+        cta={{ label: "Claim Welcome Pack", href: routes.promotions }}
         secondaryCta={{ label: "View All Games", href: routes.lobby }}
       />
 

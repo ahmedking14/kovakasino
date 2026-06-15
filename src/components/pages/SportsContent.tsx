@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import { PageShell, PageHero, SectionTitle, StaggerGrid, StaggerItem } from "@/components/pages/PageShell";
 import { PulseOrb } from "@/components/pages/AnimatedUtils";
+import { pageMeta } from "@/data/pageMeta";
 import { routes } from "@/data/navigation";
 
 const liveMatches = [
@@ -26,13 +26,8 @@ export function SportsPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Sportsbook Beta"
-        title="LIVE"
-        highlight="SPORTS"
-        description="Demo sportsbook preview — browse live odds, track matches, and flex your picks. Real betting integration coming soon."
-        emoji="⚽"
-        gradient="from-emerald-600/45 via-green-700/30 to-teal-900/40"
-        cta={{ label: "Play Slots Instead", href: routes.lobby }}
+        {...pageMeta.sports}
+        cta={{ label: "Play Slots", href: routes.lobby }}
         secondaryCta={{ label: "View Promos", href: routes.promotions }}
       />
 

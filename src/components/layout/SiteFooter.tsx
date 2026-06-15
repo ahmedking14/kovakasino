@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
-import { routes, footerQuickLinks } from "@/data/navigation";
+import { footerQuickLinks } from "@/data/navigation";
 
 export function SiteFooter() {
   const { openAuth } = useApp();

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useApp } from "@/context/AppContext";
-import { routes, youNav, trendingNav, toolsNav, communityNav } from "@/data/navigation";
+import { routes, youNav, trendingNav, casinoNav, toolsNav, communityNav } from "@/data/navigation";
 
 function isActive(pathname: string, href: string) {
   const base = href.split("?")[0];
@@ -58,6 +58,7 @@ export function Sidebar() {
       <nav className="flex-1 overflow-y-auto py-4 scrollbar-thin">
         <NavBlock title="You" items={youNav} pathname={pathname} />
         <NavBlock title="Trending" items={trendingNav} pathname={pathname} />
+        <NavBlock title="Casino" items={casinoNav} pathname={pathname} />
         <NavBlock title="Tools" items={toolsNav} pathname={pathname} />
         <NavBlock title="Community" items={communityNav} pathname={pathname} />
       </nav>

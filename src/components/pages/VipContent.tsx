@@ -1,8 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import { PageShell, PageHero, SectionTitle, StaggerGrid, StaggerItem } from "@/components/pages/PageShell";
+import { pageMeta } from "@/data/pageMeta";
 import { routes } from "@/data/navigation";
 
 const tiers = [
@@ -21,13 +21,8 @@ export function VipPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Membership"
-        title="VIP"
-        highlight="CLUB"
-        description="Level up by playing demo slots. Unlock louder chat colors, fatter wallet top-ups, and bragging rights."
-        emoji="👑"
-        gradient="from-amber-500/40 via-yellow-600/20 to-orange-900/40"
-        cta={{ label: "Start Grinding", href: routes.lobby }}
+        {...pageMeta.vip}
+        cta={{ label: "Start Grinding", href: routes.vip }}
       />
 
       <div className="mx-4 mt-6 rounded-2xl border border-border bg-surface-card p-6 lg:mx-6">

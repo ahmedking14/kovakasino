@@ -1,18 +1,15 @@
-import { GameGrid } from "@/components/lobby/GameGrid";
-import { BigWinsTicker } from "@/components/home/BigWinsTicker";
+import { Suspense } from "react";
+import { LobbyClient } from "@/components/lobby/LobbyClient";
 
 export const metadata = {
   title: "Lobby",
-  description: "Browse and play premium demo slots from Pragmatic Play and Hacksaw Gaming.",
+  description: "Browse and play premium demo slots.",
 };
 
 export default function LobbyPage() {
   return (
-    <>
-      <BigWinsTicker />
-      <div className="py-4">
-        <GameGrid title="Game Lobby" />
-      </div>
-    </>
+    <Suspense fallback={<div className="p-8 text-muted">Loading lobby...</div>}>
+      <LobbyClient />
+    </Suspense>
   );
 }

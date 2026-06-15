@@ -20,6 +20,7 @@ const filterTabs: { id: FilterTab; label: string; icon: string }[] = [
 interface GameGridProps {
   initialProvider?: Provider;
   initialTab?: FilterTab;
+  initialQuery?: string;
   title?: string;
   showFilters?: boolean;
 }
@@ -27,13 +28,14 @@ interface GameGridProps {
 export function GameGrid({
   initialProvider,
   initialTab,
+  initialQuery = "",
   title,
   showFilters = true,
 }: GameGridProps) {
   const [activeTab, setActiveTab] = useState<FilterTab>(
     initialTab ?? initialProvider ?? "all",
   );
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
 
   const filtered = useMemo(() => {
     let result = games;

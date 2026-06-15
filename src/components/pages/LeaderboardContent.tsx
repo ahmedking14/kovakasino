@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { PageShell, PageHero, SectionTitle } from "@/components/pages/PageShell";
 import { AnimatedCounter } from "@/components/pages/AnimatedUtils";
+import { pageMeta } from "@/data/pageMeta";
 import { routes } from "@/data/navigation";
 
 const leaders = [
@@ -20,12 +21,7 @@ export function LeaderboardPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Weekly Rankings"
-        title="TOP"
-        highlight="PLAYERS"
-        description="Climb the demo leaderboard by playing slots. Biggest wins and most sessions earn XP and bragging rights."
-        emoji="🏆"
-        gradient="from-amber-500/45 via-yellow-600/25 to-orange-900/35"
+        {...pageMeta.leaderboard}
         cta={{ label: "Play to Rank Up", href: routes.lobby }}
         secondaryCta={{ label: "VIP Perks", href: routes.vip }}
       />

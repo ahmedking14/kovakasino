@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
 import { PageShell, PageHero, SectionTitle, StaggerGrid, StaggerItem } from "@/components/pages/PageShell";
 import { CountdownTimer, AnimatedCounter } from "@/components/pages/AnimatedUtils";
+import { pageMeta } from "@/data/pageMeta";
 import { routes } from "@/data/navigation";
 
 const prizes = [
@@ -26,13 +26,8 @@ export function LotteryPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Mega Draw"
-        title="DEMO"
-        highlight="LOTTERY"
-        description="Collect tickets by playing slots. Every demo spin earns entries. Next draw pays out demo credits to winners."
-        emoji="🎟️"
-        gradient="from-amber-500/40 via-orange-600/25 to-red-900/30"
-        cta={{ label: "Earn Tickets", href: routes.lobby }}
+        {...pageMeta.lottery}
+        cta={{ label: "Earn Tickets", href: routes.lottery }}
       />
 
       <div className="mx-4 mt-6 grid gap-4 lg:mx-6 lg:grid-cols-2">

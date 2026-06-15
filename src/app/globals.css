@@ -18,7 +18,10 @@
   --neon-dim: #16a34a;
   --neon-glow: rgba(34, 197, 94, 0.35);
   --neon-soft: rgba(34, 197, 94, 0.12);
-  --gold: #fbbf24;
+  --gold: #d4af37;
+  --gold-light: #f5e6a8;
+  --casino-burgundy: #2a0a12;
+  --casino-velvet: #1a0510;
   --surface-glass: rgba(13, 19, 33, 0.92);
 }
 
@@ -171,8 +174,8 @@ body {
 
 .mesh-bg {
   background:
-    radial-gradient(ellipse 70% 45% at 15% -5%, rgba(34, 197, 94, 0.08), transparent),
-    radial-gradient(ellipse 50% 35% at 85% 100%, rgba(249, 115, 22, 0.06), transparent),
+    radial-gradient(ellipse 70% 45% at 15% -5%, rgba(212, 175, 55, 0.06), transparent),
+    radial-gradient(ellipse 50% 35% at 85% 100%, rgba(124, 29, 58, 0.08), transparent),
     var(--bg-base);
 }
 
@@ -197,4 +200,62 @@ body {
 .pill-idle:hover {
   color: var(--foreground);
   border-color: var(--border-strong);
+}
+
+/* Classical casino cinematic utilities */
+.gold-shimmer {
+  background: linear-gradient(105deg, #f5e6a8 0%, #d4af37 35%, #fff8dc 50%, #d4af37 65%, #b8860b 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #d4af37, #b8860b);
+  color: #1a0510;
+  font-weight: 800;
+  box-shadow: 0 4px 24px rgba(212, 175, 55, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgba(212, 175, 55, 0.5);
+}
+
+.casino-hero {
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(212, 175, 55, 0.15);
+}
+
+.casino-card {
+  border-radius: 1rem;
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  background: var(--bg-card);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.casino-card:hover {
+  border-color: rgba(212, 175, 55, 0.28);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 24px rgba(212, 175, 55, 0.06);
+}
+
+.neon-glow-sm {
+  box-shadow: 0 0 12px var(--neon-glow);
+}
+
+.glass-panel-strong {
+  background: rgba(19, 27, 46, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-strong);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
 }

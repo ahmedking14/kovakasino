@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { PageShell, PageHero, SectionTitle, StaggerGrid, StaggerItem } from "@/components/pages/PageShell";
+import { pageMeta } from "@/data/pageMeta";
 import { routes } from "@/data/navigation";
 
 const bonuses = [
@@ -18,13 +19,8 @@ export function BonusesPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Rewards Hub"
-        title="BONUS"
-        highlight="VAULT"
-        description="Stack demo bonuses like a pro. Every reward feeds your wallet — zero deposit, maximum flex."
-        emoji="🎁"
-        gradient="from-blue-600/45 via-indigo-700/30 to-violet-900/40"
-        cta={{ label: "Grab Bonuses", href: routes.lobby }}
+        {...pageMeta.bonuses}
+        cta={{ label: "Grab Bonuses", href: routes.bonuses }}
         secondaryCta={{ label: "VIP Club", href: routes.vip }}
       />
 

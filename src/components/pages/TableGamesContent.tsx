@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { PageShell, PageHero, SectionTitle, StaggerGrid, StaggerItem } from "@/components/pages/PageShell";
+import { pageMeta } from "@/data/pageMeta";
 import { routes } from "@/data/navigation";
 
 const tables = [
@@ -18,12 +19,7 @@ export function TableGamesPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Classic Casino"
-        title="TABLE"
-        highlight="GAMES"
-        description="Blackjack, roulette, baccarat and more — demo tables with live player counts and slick UI previews."
-        emoji="🃏"
-        gradient="from-red-700/40 via-rose-800/25 to-purple-900/35"
+        {...pageMeta.tableGames}
         cta={{ label: "Play Slots Now", href: routes.lobby }}
         secondaryCta={{ label: "Try Crash", href: routes.crash }}
       />

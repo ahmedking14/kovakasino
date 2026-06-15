@@ -1,18 +1,25 @@
-import { PlatformMarquee } from "@/components/home/PlatformMarquee";
-import { HeroBanner } from "@/components/home/HeroBanner";
-import { StatsStrip } from "@/components/home/StatsStrip";
-import { ToolsHub } from "@/components/home/ToolsHub";
+import { PromoBanner } from "@/components/home/PromoBanner";
+import { HeroBanner, BrandRow } from "@/components/home/HeroBanner";
+import {
+  PlatformMarquee,
+  EmptyGamesState,
+  TodaysSnapshot,
+  MyTeamsPanel,
+} from "@/components/home/HomeSections";
 import { GameGrid } from "@/components/lobby/GameGrid";
 
 export default function HomePage() {
   return (
     <>
-      <PlatformMarquee />
+      <PromoBanner />
       <HeroBanner />
-      <StatsStrip />
-      <ToolsHub />
-      <div className="mt-6">
-        <GameGrid title="All Games" />
+      <BrandRow />
+      <PlatformMarquee />
+      <EmptyGamesState />
+      <TodaysSnapshot />
+      <MyTeamsPanel />
+      <div className="mt-8">
+        <GameGrid title="Featured Demo Slots" initialTab="featured" />
       </div>
     </>
   );

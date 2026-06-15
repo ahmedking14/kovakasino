@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { PageShell, PageHero, SectionTitle } from "@/components/pages/PageShell";
+import { pageMeta } from "@/data/pageMeta";
 import { routes } from "@/data/navigation";
 
 const faqs = [
@@ -39,14 +40,9 @@ export function HelpPage() {
   return (
     <PageShell>
       <PageHero
-        eyebrow="Support"
-        title="HELP"
-        highlight="CENTER"
-        description="Everything you need to know about demo play, wallet credits, games, and account perks."
-        emoji="❓"
-        gradient="from-slate-600/40 via-zinc-700/30 to-neutral-900/40"
+        {...pageMeta.help}
         cta={{ label: "Browse Games", href: routes.lobby }}
-        secondaryCta={{ label: "Live Chat", href: routes.lobby }}
+        secondaryCta={{ label: "Live Chat", href: routes.chat }}
       />
 
       <SectionTitle sub="Tap to expand">FAQ</SectionTitle>

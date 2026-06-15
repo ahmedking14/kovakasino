@@ -45,21 +45,12 @@ function readStoredWallet(): WalletState {
 }
 
 export function WalletProvider({ children }: { children: React.ReactNode }) {
-  const [wallet, setWallet] = useState<WalletState>({
-    balance: STARTING_BALANCE,
-    sessionsPlayed: 0,
-  });
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [wallet, setWallet] = useState<WalletState>(() => readStoredWallet());
+  const isLoaded = true;
 
   useEffect(() => {
-    setWallet(readStoredWallet());
-    setIsLoaded(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isLoaded) return;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(wallet));
-  }, [wallet, isLoaded]);
+  }, [wallet]);
 
   const addCredits = useCallback((amount: number) => {
     setWallet((prev) => ({

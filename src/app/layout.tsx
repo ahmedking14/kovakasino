@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Unbounded, Inter } from "next/font/google";
 import { WalletProvider } from "@/context/WalletContext";
+import { AppProvider } from "@/context/AppContext";
 import { AppShell } from "@/components/layout/AppShell";
 import "./globals.css";
 
@@ -17,32 +18,25 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "BetMetrix — Free Demo Casino",
-    template: "%s | BetMetrix",
-  },
-  description:
-    "Spin 59+ Pragmatic & Hacksaw slots free. Cousin site to BetMetrics.ca — demo credits, weekly draws, viral casino vibes.",
-  icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/icon-180.png", sizes: "180x180", type: "image/png" },
-    ],
-    apple: "/apple-icon.png",
+  title: { default: "BetMetrix — Demo Casino & Sports Hub", template: "%s | BetMetrix" },
+  description: "Premium demo casino with 59+ slots, cinematic classical design, sports picks, and full interactive pages. Demo-only — no real money.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  openGraph: {
+    title: "BetMetrix Demo Casino",
+    description: "Classical casino elegance with Pragmatic & Hacksaw demo slots.",
+    type: "website",
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${unbounded.variable} ${inter.variable} h-full`}>
       <body className="min-h-full antialiased">
-        <WalletProvider>
-          <AppShell>{children}</AppShell>
-        </WalletProvider>
+        <AppProvider>
+          <WalletProvider>
+            <AppShell>{children}</AppShell>
+          </WalletProvider>
+        </AppProvider>
       </body>
     </html>
   );

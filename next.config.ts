@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "www.casinos.com" },
       { protocol: "https", hostname: "objects.kaxmedia.com" },
       { protocol: "https", hostname: "0xplayslots.com" },
+      { protocol: "https", hostname: "images.unsplash.com" },
     ],
   },
 };

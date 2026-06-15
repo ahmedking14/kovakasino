@@ -69,54 +69,39 @@ function readSessionJson<T>(key: string, fallback: T): T {
 }
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<DemoUser | null>(null);
+  const [user, setUser] = useState<DemoUser | null>(() => readJson<DemoUser | null>(USER_KEY, null));
   const [authModal, setAuthModal] = useState<"signin" | "signup" | null>(null);
-  const [oddsFormat, setOddsFormatState] = useState<OddsFormat>("american");
-  const [myTeams, setMyTeams] = useState<string[]>([]);
-  const [promoDismissed, setPromoDismissed] = useState<Record<string, boolean>>({});
+  const [oddsFormat, setOddsFormatState] = useState<OddsFormat>(() => readJson<OddsFormat>(ODDS_KEY, "american"));
+  const [myTeams, setMyTeams] = useState<string[]>(() => readJson<string[]>(TEAMS_KEY, []));
+  const [promoDismissed, setPromoDismissed] = useState<Record<string, boolean>>(() => readSessionJson(PROMO_KEY, {}));
   const [chatExpanded, setChatExpanded] = useState(false);
-  const [floatingSignupDismissed, setFloatingSignupDismissed] = useState(false);
+  const [floatingSignupDismissed, setFloatingSignupDismissed] = useState(() => readSessionJson(FLOAT_KEY, false));
   const [sidebarSearch, setSidebarSearch] = useState("");
   const [chatMessages, setChatMessages] = useState([
     { user: "CryptoKing", msg: "Just hit 500x on Gates!", time: "2m" },
     { user: "SlotQueen", msg: "Wanted Dead demo is insane", time: "5m" },
   ]);
-  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    setUser(readJson<DemoUser | null>(USER_KEY, null));
-    setOddsFormatState(readJson<OddsFormat>(ODDS_KEY, "american"));
-    setMyTeams(readJson<string[]>(TEAMS_KEY, []));
-    setPromoDismissed(readSessionJson(PROMO_KEY, {}));
-    setFloatingSignupDismissed(readSessionJson(FLOAT_KEY, false));
-    setLoaded(true);
-  }, []);
-
-  useEffect(() => {
-    if (!loaded) return;
     if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
     else localStorage.removeItem(USER_KEY);
-  }, [user, loaded]);
+  }, [user]);
 
   useEffect(() => {
-    if (!loaded) return;
     localStorage.setItem(ODDS_KEY, JSON.stringify(oddsFormat));
-  }, [oddsFormat, loaded]);
+  }, [oddsFormat]);
 
   useEffect(() => {
-    if (!loaded) return;
     localStorage.setItem(TEAMS_KEY, JSON.stringify(myTeams));
-  }, [myTeams, loaded]);
+  }, [myTeams]);
 
   useEffect(() => {
-    if (!loaded) return;
     sessionStorage.setItem(PROMO_KEY, JSON.stringify(promoDismissed));
-  }, [promoDismissed, loaded]);
+  }, [promoDismissed]);
 
   useEffect(() => {
-    if (!loaded) return;
     sessionStorage.setItem(FLOAT_KEY, JSON.stringify(floatingSignupDismissed));
-  }, [floatingSignupDismissed, loaded]);
+  }, [floatingSignupDismissed]);
 
   const signUp = useCallback((email: string, name: string) => {
     setUser({ email, displayName: name || email.split("@")[0], createdAt: new Date().toISOString() });
