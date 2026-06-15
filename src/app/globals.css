@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #0a0e17;
+  --bg-elevated: #0d1321;
+  --bg-card: #131b2e;
+  --bg-hover: #1a2438;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --foreground: #f1f5f9;
+  --muted: #94a3b8;
+  --muted-dark: #64748b;
+  --brand-green: #22c55e;
+  --brand-green-dim: #16a34a;
+  --brand-orange: #f97316;
+  --brand-orange-dim: #ea580c;
+  --neon: #22c55e;
+  --neon-dim: #16a34a;
+  --neon-glow: rgba(34, 197, 94, 0.35);
+  --neon-soft: rgba(34, 197, 94, 0.12);
+  --gold: #fbbf24;
+  --surface-glass: rgba(13, 19, 33, 0.92);
+}
+
+@theme inline {
+  --color-background: var(--bg-base);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--bg-elevated);
+  --color-surface-card: var(--bg-card);
+  --color-surface-hover: var(--bg-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-muted: var(--muted);
+  --color-muted-dark: var(--muted-dark);
+  --color-neon: var(--neon);
+  --color-neon-dim: var(--neon-dim);
+  --color-brand-green: var(--brand-green);
+  --color-brand-orange: var(--brand-orange);
+  --color-gold: var(--gold);
+  --font-display: var(--font-unbounded);
+  --font-sans: var(--font-inter);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(34, 197, 94, 0.25);
+  color: white;
+}
+
+.neon-text,
+.brand-text {
+  color: var(--brand-green);
+  text-shadow: 0 0 24px var(--neon-glow);
+}
+
+.neon-glow,
+.brand-glow {
+  box-shadow: 0 0 20px var(--neon-glow), 0 0 48px rgba(34, 197, 94, 0.1);
+}
+
+.btn-cta {
+  background: linear-gradient(135deg, var(--brand-orange), var(--brand-orange-dim));
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 4px 24px rgba(249, 115, 22, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgba(249, 115, 22, 0.45);
+}
+
+.logo-brand {
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.group:hover .logo-brand {
+  filter: drop-shadow(0 0 12px rgba(34, 197, 94, 0.25))
+    drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+}
+
+.glass-dark {
+  background: var(--surface-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.game-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.game-tile:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: rgba(34, 197, 94, 0.3);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(34, 197, 94, 0.08);
+}
+
+.game-tile-image {
+  filter: saturate(1.15) contrast(1.05) brightness(1.02);
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  animation: ticker-scroll 45s linear infinite;
+}
+
+@keyframes pulse-neon {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+.animate-pulse-neon {
+  animation: pulse-neon 2.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 4s linear infinite;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+.mesh-bg {
+  background:
+    radial-gradient(ellipse 70% 45% at 15% -5%, rgba(34, 197, 94, 0.08), transparent),
+    radial-gradient(ellipse 50% 35% at 85% 100%, rgba(249, 115, 22, 0.06), transparent),
+    var(--bg-base);
+}
+
+.hero-promo-bg {
+  background:
+    linear-gradient(135deg, rgba(22, 163, 74, 0.95) 0%, rgba(13, 100, 50, 0.98) 45%, rgba(10, 14, 23, 0.4) 100%),
+    radial-gradient(circle at 85% 20%, rgba(249, 115, 22, 0.25), transparent 45%);
+}
+
+.pill-active {
+  background: var(--brand-green);
+  color: #052e16;
+  font-weight: 800;
+}
+
+.pill-idle {
+  background: var(--bg-card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.pill-idle:hover {
+  color: var(--foreground);
+  border-color: var(--border-strong);
+}
